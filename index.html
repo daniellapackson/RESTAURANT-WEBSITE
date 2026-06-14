@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="website icon" type="image/x-icon" href="./images/logo1.jpeg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGACY DINING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa:#1A120B;
+    --cream:#F4E9D8;
+    --terracotta:#C97B3C;
+    --njama-green:#7A8B4A;
+    --palm-gold:#E8B84B;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:var(--font-body);
+    background:var(--cream);
+    color:var(--cocoa);
+    line-height:1.6;
+  }
+
+  img{display:block;max-width:100%;height:auto;}
+
+  a{text-decoration:none;color:inherit;}
+
+  /* Header */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.2rem 5%;
+    background:rgba(26,18,11,0.85);
+    backdrop-filter:blur(8px);
+  }
+
+  .logo img{
+    height:48px;
+    width:48px;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid var(--palm-gold);
+  }
+
+  nav ul{
+    display:flex;
+    gap:2.2rem;
+    list-style:none;
+  }
+
+  nav a{
+    color:var(--cream);
+    font-size:0.95rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:500;
+    transition:color 0.25s ease;
+    position:relative;
+  }
+
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:2px;
+    background:var(--palm-gold);
+    transition:width 0.25s ease;
+  }
+
+  nav a:hover{color:var(--palm-gold);}
+  nav a:hover::after{width:100%;}
+
+  /* Hero */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8rem 6% 4rem;
+    background:
+      linear-gradient(180deg, rgba(26,18,11,0.55) 0%, rgba(26,18,11,0.75) 100%),
+      url('images/achu.jpeg') center/cover no-repeat;
+    color:var(--cream);
+  }
+
+  .hero-content{
+    max-width:780px;
+  }
+
+  .hero-content h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 5.5vw, 4.2rem);
+    line-height:1.15;
+    margin-bottom:1.5rem;
+  }
+
+  .hero-content h1 br{display:block;}
+
+  .hero-content p{
+    font-size:clamp(1rem, 1.6vw, 1.15rem);
+    font-weight:300;
+    color:#EFE6D8;
+    max-width:640px;
+    margin:0 auto;
+  }
+
+  .hero-content p b{
+    color:var(--palm-gold);
+    font-weight:600;
+  }
+
+  /* Menu sections */
+  .menu{
+    padding:5rem 6%;
+    text-align:center;
+  }
+
+  .menu:nth-of-type(even){
+    background:#ECE0CC;
+  }
+
+  .menu h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.7rem, 3.5vw, 2.6rem);
+    margin-bottom:0.6rem;
+    color:var(--cocoa);
+  }
+
+  .menu h2::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:3px;
+    background:var(--terracotta);
+    margin:0.9rem auto 0;
+    border-radius:2px;
+  }
+
+  .cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:2rem;
+    margin-top:2.5rem;
+  }
+
+  .cards img{
+    width:300px;
+    height:240px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 12px 30px -10px rgba(26,18,11,0.35);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .cards img:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 18px 40px -10px rgba(26,18,11,0.45);
+  }
+
+  /* Footer */
+  footer{
+    background:var(--cocoa);
+    color:var(--cream);
+    text-align:center;
+    padding:2.5rem 6%;
+    font-size:0.9rem;
+    letter-spacing:0.04em;
+  }
+
+  footer span{color:var(--palm-gold);}
+
+  @media (max-width:768px){
+    nav ul{gap:1.2rem;}
+    nav a{font-size:0.8rem;}
+    .cards img{width:100%;max-width:340px;height:220px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images/logo.jpeg" alt="Legacy Dining logo">
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="images/about.html">About</a></li>
+      <li><a href="images/menu.html">Menu</a></li>
+      <li><a href="images/sorting.html">Booking</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Welcome to Legacy Dining<br>Where Culture Meets Elegance</h1>
+    <p>At <b>LEGACY DINING</b>, we bring the heart of Cameroon to your table through authentic traditional dishes prepared with passion and respect for our rich culinary heritage. Every meal reflects the flavors, cultures and tradition that has been passed down through generations. At <b>LEGACY DINING</b> we believe that food is more than nourishment, it is a celebration of family, community and culture.
+    <br><br><b>Experience authentic Cameroonian cuisine in a luxurious and modern atmosphere.</b></p>
+  </div>
+</section>
+
+<section class="menu" id="featured-dishes">
+  <h2>Featured Dishes</h2>
+  <div class="cards">
+    <img src="images/achu.jpeg" alt="Achu">
+  </div>
+</section>
+
+<section class="menu" id="pastries">
+  <h2>Featured Pastries & Desserts</h2>
+  <div class="cards">
+    <img src="images/ice cream.jpeg" alt="Ice cream">
+    <img src="images/chicken.jpeg" alt="Chicken">
+  </div>
+</section>
+
+<section class="menu" id="juices">
+  <h2>Featured Fruit Juice</h2>
+  <div class="cards">
+    <img src="images/glass fruit juice.jpeg" alt="Glass of fruit juice">
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 <span>Legacy Dining</span>  Authentic Cameroonian Cuisine
+</footer>
+
+</body>
+</html>

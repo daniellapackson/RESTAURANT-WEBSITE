@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking - Legacy Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa:#1A120B;
+    --cream:#F4E9D8;
+    --terracotta:#C97B3C;
+    --njama-green:#7A8B4A;
+    --palm-gold:#E8B84B;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:var(--font-body);
+    background:var(--cream);
+    color:var(--cocoa);
+    line-height:1.6;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+
+  main{
+    flex:1;
+    padding:3rem 6%;
+    display:flex;
+    justify-content:center;
+  }
+
+  .intro{
+    text-align:center;
+    margin-bottom:2.5rem;
+  }
+
+  .intro h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(1.8rem, 4vw, 2.8rem);
+    line-height:1.3;
+  }
+
+  .intro h1::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:3px;
+    background:var(--terracotta);
+    margin:1rem auto 0;
+    border-radius:2px;
+  }
+
+  .page-wrapper{
+    width:100%;
+    max-width:1000px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+
+  .layout{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2rem;
+    justify-content:center;
+  }
+
+  .booking-form, .contact-panel{
+    background:#fff;
+    border-radius:16px;
+    padding:2.2rem;
+    box-shadow:0 12px 30px -12px rgba(26,18,11,0.25);
+  }
+
+  .booking-form{
+    flex:2;
+    min-width:300px;
+  }
+
+  .contact-panel{
+    flex:1;
+    min-width:260px;
+    border-left:4px solid var(--njama-green);
+  }
+
+  .booking-form h2, .contact-panel h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    color:var(--terracotta);
+    font-size:1.5rem;
+    margin-bottom:0.4rem;
+  }
+
+  .booking-form > p, .contact-panel > p{
+    font-size:0.9rem;
+    color:#6b5d4f;
+    margin-bottom:1.6rem;
+  }
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:1.2rem;
+  }
+
+  .form-row{
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+
+  .form-row > div{
+    flex:1;
+    min-width:140px;
+    display:flex;
+    flex-direction:column;
+  }
+
+  label{
+    font-size:0.85rem;
+    font-weight:500;
+    margin-bottom:0.4rem;
+    color:var(--cocoa);
+  }
+
+  input, select{
+    font-family:var(--font-body);
+    font-size:0.95rem;
+    padding:0.7rem 0.9rem;
+    border:1.5px solid #e3d8c4;
+    border-radius:8px;
+    background:var(--cream);
+    color:var(--cocoa);
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input:focus, select:focus{
+    outline:none;
+    border-color:var(--terracotta);
+    box-shadow:0 0 0 3px rgba(201,123,60,0.15);
+  }
+
+  button[type="submit"]{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:1rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:0.9rem 1.5rem;
+    border:none;
+    border-radius:8px;
+    background:var(--terracotta);
+    color:var(--cream);
+    cursor:pointer;
+    transition:background 0.25s ease, transform 0.15s ease;
+    margin-top:0.5rem;
+  }
+
+  button[type="submit"]:hover{
+    background:var(--cocoa);
+    transform:translateY(-2px);
+  }
+
+  .contact-panel p{
+    font-size:0.95rem;
+    margin-bottom:0.8rem;
+  }
+
+  .contact-panel strong{
+    color:var(--terracotta);
+  }
+
+  .contact-panel a{
+    color:var(--cocoa);
+    text-decoration:underline;
+  }
+
+  footer{
+    background:var(--cocoa);
+    color:var(--cream);
+    text-align:center;
+    padding:1.6rem;
+    font-size:0.9rem;
+    letter-spacing:0.04em;
+    margin-top:auto;
+  }
+
+  footer span{color:var(--palm-gold);}
+
+  @media (max-width:640px){
+    .form-row{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="page-wrapper">
+    <div class="intro">
+      <h1>Reserve your table for an<br>unforgettable dining experience.</h1>
+    </div>
+
+    <div class="layout">
+      <div class="booking-form">
+        <h2>Your details</h2>
+        <p>Let us know how to get back to you.</p>
+        <form>
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            <div>
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="Enter your email">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="date">Select date</label>
+              <select id="date">
+                <option value="">Select date</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+              </select>
+            </div>
+            <div>
+              <label for="time">Select time</label>
+              <select id="time">
+                <option value="">Select time</option>
+                <option value="9:00am">9:00am</option>
+                <option value="10:00am">10:00am</option>
+                <option value="11:00am">11:00am</option>
+                <option value="12:00pm">12:00pm</option>
+                <option value="1:00pm">1:00pm</option>
+                <option value="2:00pm">2:00pm</option>
+                <option value="3:00pm">3:00pm</option>
+                <option value="4:00pm">4:00pm</option>
+                <option value="5:00pm">5:00pm</option>
+                <option value="6:00pm">6:00pm</option>
+                <option value="7:00pm">7:00pm</option>
+                <option value="8:00pm">8:00pm</option>
+                <option value="9:00pm">9:00pm</option>
+                <option value="10:00pm">10:00pm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="guests">Number of guests</label>
+              <select id="guests">
+                <option value="">Number of guests</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">More than 10</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit">Book now</button>
+        </form>
+      </div>
+
+      <div class="contact-panel">
+        <h2>Contact us</h2>
+        <p>We'd love to hear from you. Reach out for reservations and feedback.</p>
+        <p><strong>Phone:</strong><br>+237 xxx xxx xxx</p>
+        <p><strong>Email:</strong><br><a href="mailto:info@legacydining.com">info@legacydining.com</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 <span>Legacy Dining</span>. All Rights Reserved.
+</footer>
+
+</body>
+</html>

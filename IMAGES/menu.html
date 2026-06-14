@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - Legacy Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa:#1A120B;
+    --cream:#F4E9D8;
+    --terracotta:#C97B3C;
+    --njama-green:#7A8B4A;
+    --palm-gold:#E8B84B;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:var(--font-body);
+    background:var(--cream);
+    color:var(--cocoa);
+    line-height:1.6;
+    padding:3rem 6% 5rem;
+  }
+
+  img{display:block;max-width:100%;height:auto;}
+
+  #menu > h2{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2rem, 4vw, 3rem);
+    text-align:center;
+    margin-bottom:0.6rem;
+  }
+
+  #menu > h2::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:3px;
+    background:var(--terracotta);
+    margin:0.9rem auto 3rem;
+    border-radius:2px;
+  }
+
+  .menu-category{
+    margin-bottom:4rem;
+  }
+
+  .category-header{
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    margin-bottom:1.8rem;
+  }
+
+  .category-header img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--palm-gold);
+    flex-shrink:0;
+  }
+
+  .category-header h3{
+    font-family:var(--font-display);
+    font-size:clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight:600;
+    color:var(--terracotta);
+    letter-spacing:0.02em;
+  }
+
+  .dish-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:1.2rem;
+  }
+
+  .dish-card{
+    background:#fff;
+    border-radius:14px;
+    padding:1.2rem 1.4rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    box-shadow:0 8px 22px -10px rgba(26,18,11,0.25);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    border-left:4px solid var(--njama-green);
+  }
+
+  .dish-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px -10px rgba(26,18,11,0.35);
+  }
+
+  .dish-name{
+    font-weight:500;
+    font-size:0.98rem;
+  }
+
+  .dish-price{
+    font-family:var(--font-display);
+    font-weight:700;
+    color:var(--terracotta);
+    white-space:nowrap;
+    font-size:0.98rem;
+  }
+
+  /* Collage for Main Dishes */
+  .collage{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.8rem;
+    margin-bottom:1.8rem;
+  }
+
+  .collage img{
+    width:110px;
+    height:110px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 6px 16px -6px rgba(26,18,11,0.3);
+    transition:transform 0.25s ease;
+  }
+
+  .collage img:hover{
+    transform:scale(1.05);
+  }
+
+  @media (max-width:600px){
+    .dish-grid{grid-template-columns:1fr;}
+    .category-header img{width:70px;height:70px;}
+    .collage img{width:90px;height:90px;}
+  }
+</style>
+</head>
+<body>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+
+  <!-- Main Dishes -->
+  <div class="menu-category">
+    <h3 style="font-family:var(--font-display); font-size:clamp(1.4rem,2.5vw,1.9rem); font-weight:600; color:var(--terracotta); margin-bottom:1rem;">Main Dishes</h3>
+    <div class="collage">
+      <img src="kati kati.jpeg" alt="Kati Kati">
+      <img src="achu.jpeg" alt="Achu">
+      <img src="kwa coco.jpeg" alt="Kwa Coco">
+      <img src="eru.jpeg" alt="Eru">
+    </div>
+    <div class="dish-grid">
+      <div class="dish-card"><span class="dish-name">Eru and Fufu</span><span class="dish-price">4,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Ekwang</span><span class="dish-price">3,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Ndole and Plantain</span><span class="dish-price">3,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Kati Kati and Fufu Corn</span><span class="dish-price">4,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Egusi Pudding</span><span class="dish-price">3,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Koki and Plantain</span><span class="dish-price">3,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Achu</span><span class="dish-price">3,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Poulet DG</span><span class="dish-price">5,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Grilled Fish and Plantain/Potato Chips</span><span class="dish-price">6,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Pepper Soup</span><span class="dish-price">3,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Koki and Plantain/Cassava</span><span class="dish-price">3,000frs</span></div>
+    </div>
+  </div>
+
+  <!-- Fruit Juice -->
+  <div class="menu-category">
+    <div class="category-header">
+      <img src="bottled fruit juice.jpeg" alt="Bottled fruit juice">
+      <h3>Fruit Juice</h3>
+    </div>
+    <div class="dish-grid">
+      <div class="dish-card"><span class="dish-name">Pineapple Juice</span><span class="dish-price">1,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Orange Juice</span><span class="dish-price">1,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Guava Juice</span><span class="dish-price">2,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Mango Juice</span><span class="dish-price">2,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Lemonade</span><span class="dish-price">2,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Ginger Juice</span><span class="dish-price">1,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Grape Juice</span><span class="dish-price">1,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Watermelon Juice</span><span class="dish-price">1,000frs</span></div>
+      <div class="dish-card"><span class="dish-name">Mixed Fruit Blend</span><span class="dish-price">1,500frs</span></div>
+    </div>
+  </div>
+
+  <!-- Pastries and Desserts -->
+  <div class="menu-category">
+    <div class="category-header">
+      <img src="cake slice.jpeg" alt="Cake slice">
+      <h3>Pastries and Desserts</h3>
+    </div>
+    <div class="dish-grid">
+      <div class="dish-card"><span class="dish-name">Ice Cream</span><span class="dish-price">1,000–2,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Small Chops</span><span class="dish-price">2,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Sliced Cakes</span><span class="dish-price">1,500frs</span></div>
+      <div class="dish-card"><span class="dish-name">Cake</span><span class="dish-price">5,000frs+</span></div>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>
